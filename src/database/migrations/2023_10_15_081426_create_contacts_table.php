@@ -18,12 +18,12 @@ class CreateContactsTable extends Migration
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
             $table->string('first_name');
             $table->string('last_name');
-            $table->tinyInteger('gender');
+            $table->tinyInteger('gender')->comment('1:男性, 2:女性, 3:その他');
             $table->string('email');
             $table->string('tel');
             $table->string('address');
-            $table->string('building');
-            $table->text('detail');
+            $table->string('building')->nullable();
+            $table->text('detail')->nullable();
             $table->timestamps();
         });
     }

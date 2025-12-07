@@ -13,6 +13,7 @@
 .confirm-table{
     width:80%;
     margin:0 auto;
+    border-collapse: collapse;
 }
 
 .read-input{
@@ -71,7 +72,7 @@
 .toFix{
     color:#BAA899;
     background:#fff;
-    border:solid 1px #82756A;
+    text-decoration: underline;
 }
 
 

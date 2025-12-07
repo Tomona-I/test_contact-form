@@ -5,13 +5,13 @@
 @endsection
 
 @section('header')
-<a href="/login" class="toLogin">Login</a>
+<a href="/login" class="toLogin">login</a>
 @endsection
 
 @section('content')
 <h1>Register</h1>
 <div class="register-form">
-    <form action="/register" method="post">
+    <form action="/register" method="post" novalidate>
         @csrf
         <div class="register-info">
             <p>お名前</p>

@@ -9,12 +9,54 @@ use App\Http\Requests\ContactRequest;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Normalizer;
 
 class CsvDownloadController extends Controller
 {
-    public function downloadCsv()
+    public function downloadCsv(Request $request)
     {
-        $contacts = Contact::all();
+        // Build query with same filters as admin search so exported data
+        // matches currently displayed results.
+        $query = Contact::query();
+
+        $name_email_filter = $request->input('name_email_filter');
+        $gender_dropdown = $request->input('gender_dropdown');
+        $category_dropdown = $request->input('category_dropdown');
+        $date_calendar = $request->input('date_calendar');
+
+        if (!empty($name_email_filter)) {
+            $normalized_filter = Normalizer::normalize($name_email_filter, Normalizer::FORM_C);
+            $query->where(function ($q) use ($normalized_filter) {
+                $q->where(Contact::raw("CONCAT(last_name,first_name)"), 'like', '%' . $normalized_filter . '%')
+                  ->orWhere('email', 'like', '%' . $normalized_filter . '%');
+            });
+        }
+
+        if (!empty($gender_dropdown)) {
+            $query->where('gender', $gender_dropdown);
+        }
+
+        if (!empty($category_dropdown)) {
+            $query->where('category_id', $category_dropdown);
+        }
+
+        if (!empty($date_calendar)) {
+            $query->whereDate('created_at', '=', $date_calendar);
+        }
+
+        // Determine whether there are search filters
+        $hasFilter = !empty($name_email_filter) || !empty($gender_dropdown) || !empty($category_dropdown) || !empty($date_calendar);
+
+        // If filters are applied, export the entire filtered result set (search results only).
+        // If no filters, export only the currently displayed page (pagination)
+        $page = max(1, (int) $request->input('page', 1));
+        $perPage = (int) $request->input('per_page', 7);
+
+        if ($hasFilter) {
+            $contacts = $query->get();
+        } else {
+            $contacts = $query->skip(($page - 1) * $perPage)->take($perPage)->get();
+        }
         $csvHeader = [
             'id',
             'category_id',

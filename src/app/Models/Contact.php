@@ -8,8 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Contact extends Model
 {
     use HasFactory;
-    protected $guarded = ['id'];
-    protected $filable = [
+    protected $fillable = [
         'category_id',
         'first_name',
         'last_name',
@@ -20,6 +19,9 @@ class Contact extends Model
         'building',
         'detail',
     ];
+    
+    // keep id guarded from mass assignment as a safety measure
+    protected $guarded = ['id'];
 
     public static $rules = array(
         'category_id' => 'integer|min:1|max:5',

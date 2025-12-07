@@ -24,7 +24,7 @@ class LoginRequest extends FormRequest
     public function rules()
     {
         return [
-            "email" => ['required', 'email'],
+            "email" => ['required', 'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/'],
             "password" => ['required']
         ];
     }
@@ -33,7 +33,7 @@ class LoginRequest extends FormRequest
     {
         return [
             'email.required' => "メールアドレスを入力してください",
-            'email.email' => "メールアドレスはメール形式で入力してください",
+            'email.regex' => "メールアドレスはメール形式で入力してください",
             'password.required' => "パスワードを入力して下さい"
         ];
     }

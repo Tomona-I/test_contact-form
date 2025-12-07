@@ -36,7 +36,10 @@ class ContactController extends Controller
     public function store(Request $request)
     {
         if ($request->get('action') === 'modify') {
-            return redirect()->route('rewrite')->withInput();
+            return redirect()->route('rewrite')->withInput($request->only([
+                'front-tel', 'middle-tel', 'back-tel', 'last_name', 'first_name',
+                'gender', 'email', 'address', 'building', 'category_id', 'detail'
+            ]));
         }
 
         $contact = $request->only([
@@ -79,7 +82,7 @@ class ContactController extends Controller
 
     public function admin()
     {
-        $contacts = Contact::Paginate(10);
+        $contacts = Contact::paginate(7);
 
         for ($i = 0; $i < count($contacts); $i++) {
             $gender_type = $contacts[$i]['gender'];
@@ -110,7 +113,7 @@ class ContactController extends Controller
             $normalized_filter = Normalizer::normalize($name_email_filter, Normalizer::FORM_C);
 
             $query->where(function ($query) use ($normalized_filter) {
-                $query->where(Contact::raw("CONCAT(last_name,first_name)"), 'like', '%' . $normalized_filter . '%');
+                $query->where(DB::raw("CONCAT(last_name,first_name)"), 'like', '%' . $normalized_filter . '%');
             })
             ->orWhere('email', 'like', '%' . $normalized_filter . '%');
         }
@@ -126,7 +129,7 @@ class ContactController extends Controller
 
 
 
-        $contacts = $query->Paginate(10);
+        $contacts = $query->paginate(7);
 
         if (!empty($contacts)) {
             for ($i = 0; $i < $columnsCount; $i++) {

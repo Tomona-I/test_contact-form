@@ -25,7 +25,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name' => ['required'],
-            'email' => ['required', 'email'],
+            'email' => ['required', 'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/'],
             'password' => ['required'],
             'password_confirmation' => ['required']
         ];
@@ -36,7 +36,7 @@ class RegisterRequest extends FormRequest
         return [
             'name.required' => "お名前を入力してください",
             'email.required' => "メールアドレスを入力してください",
-            'email.email' => "メール形式で入力してください",
+            'email.regex' => "メール形式で入力してください",
             "password.required" => "パスワードを入力してください",
             "password_confirmation.required" => "確認用パスワードを入力してください",
         ];

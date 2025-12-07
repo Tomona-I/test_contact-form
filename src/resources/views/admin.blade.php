@@ -9,7 +9,7 @@
 @if(Auth::check())
 <form action="/logout" method="post">
     @csrf
-    <button type="submit" class="logout">Logout</button>
+    <button type="submit" class="logout">logout</button>
 </form>
 @endif
 @endsection
@@ -46,12 +46,25 @@
             <div class="date">
                 <input type="date" name="date_calendar" class="date_calendar">
             </div>
+            <div class="search">
+                <button type="submit" class="search-button-full">検索</button>
+            </div>
+            <div class="reset">
+                <a href="/admin" class="reset-link">リセット</a>
+            </div>
         </div>
     </form>
     <div class="contacts-table">
         <div class="above-table">
             <form action="/admin/csv-download" method="get">
                 @csrf
+                <!-- Preserve current search params so export reflects filters and page -->
+                <input type="hidden" name="name_email_filter" value="{{ request('name_email_filter') }}">
+                <input type="hidden" name="gender_dropdown" value="{{ request('gender_dropdown') }}">
+                <input type="hidden" name="category_dropdown" value="{{ request('category_dropdown') }}">
+                <input type="hidden" name="date_calendar" value="{{ request('date_calendar') }}">
+                <input type="hidden" name="page" value="{{ request('page', 1) }}">
+                <input type="hidden" name="per_page" value="{{ request('per_page', 7) }}">
                 <button type="submit" class="export">エクスポート</button>
             </form>
             <div class="pagination">
@@ -135,9 +148,7 @@
                 </form>
             </div>
         </div>
-        <div class="reset">
-            <a href="/admin" class="reset-link">リセット</a>
-        </div>
+        <!-- 以上モーダル -->
     </div>
 </div>
 @endsection
