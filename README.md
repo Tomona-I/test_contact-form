@@ -53,7 +53,7 @@ erDiagram
 
   contacts {
     bigint id PK
-    bigint categry_id FK
+    bigint categry_id FK "NOT NULL"
     varchar first_name "NOT NULL"
     varchar last_name "NOT NULL"
     tinyint gender "NOT NULL"
@@ -80,5 +80,6 @@ erDiagram
     varchar password "NOT NULL"
     timestamp created_at
     timestamp deleted_at
+  }
   }
 ```

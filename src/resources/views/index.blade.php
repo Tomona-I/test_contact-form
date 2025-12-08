@@ -46,7 +46,7 @@
                         <div class="radio-item">
                             <input class="input-area gender-radio" type="radio" name="gender" value="その他">
                             <label>その他</label>
-                        </div></br>
+                        </div>
                         <div class="error-message">
                             @error('gender')
                             {{$message}}
@@ -103,13 +103,13 @@
                     <th class="column-name">お問い合わせの種類<span class="attention">※</span></th>
                     <td class="table-cell">
                         <div class="category">
-                            <select class="input-area category-select" name="category_id" value="{{old('category_id')}}">
-                                <option selected disabled>選択してください</option>
-                                <option value="商品のお届けについて">1.商品のお届けについて</option>
-                                <option value="商品の交換について">2.商品の交換について</option>
-                                <option value="商品トラブル">3.商品トラブル</option>
-                                <option value="ショップへのお問い合わせ">4.ショップへのお問い合わせ</option>
-                                <option value="その他">5.その他</option>
+                            <select class="input-area category-select" name="category_id">
+                                <option disabled {{ old('category_id') ? '' : 'selected' }}>選択してください</option>
+                                <option value="商品のお届けについて" {{ old('category_id') == '商品のお届けについて' ? 'selected' : '' }}>1.商品のお届けについて</option>
+                                <option value="商品の交換について" {{ old('category_id') == '商品の交換について' ? 'selected' : '' }}>2.商品の交換について</option>
+                                <option value="商品トラブル" {{ old('category_id') == '商品トラブル' ? 'selected' : '' }}>3.商品トラブル</option>
+                                <option value="ショップへのお問い合わせ" {{ old('category_id') == 'ショップへのお問い合わせ' ? 'selected' : '' }}>4.ショップへのお問い合わせ</option>
+                                <option value="その他" {{ old('category_id') == 'その他' ? 'selected' : '' }}>5.その他</option>
                             </select>
                         </div>
                         <div class="error-message">

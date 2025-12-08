@@ -91,13 +91,13 @@
                     <div class="detail-view" id="{{$contact['id']}}">
                         詳細
                     </div>
+                    <div class="hidden-column">
+                        <p class="tel_get{{$contact['id']}}">{{$contact['tel']}}</p>
+                        <p class="address_get{{$contact['id']}}">{{$contact['address']}}</p>
+                        <p class="building_get{{$contact['id']}}">{{$contact['building']}}</p>
+                        <p class="detail_get{{$contact['id']}}">{{$contact['detail']}}</p>
+                    </div>
                 </td>
-                <div class="hidden-column">
-                    <p class="tel_get{{$contact['id']}}">{{$contact['tel']}}</p>
-                    <p class="address_get{{$contact['id']}}">{{$contact['address']}}</p>
-                    <p class="building_get{{$contact['id']}}">{{$contact['building']}}</p>
-                    <p class="detail_get{{$contact['id']}}">{{$contact['detail']}}</p>
-                </div>
             </tr>
             @endforeach
         </table>
